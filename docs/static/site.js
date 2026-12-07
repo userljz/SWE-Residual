@@ -25,20 +25,21 @@ for (const tick of [0, 25, 50, 75, 100]) {
 }
 plot.append(axis);
 
-const controls = document.querySelector('.switch');
-const buttons = controls.querySelectorAll('button');
-function showTrack(selected) {
-  for (const button of buttons) {
-    const active = button === selected;
-    button.setAttribute('aria-pressed', String(active));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+for (const controls of document.querySelectorAll('.switch')) {
+  const buttons = controls.querySelectorAll('button');
+  function showPanel(selected) {
+    for (const button of buttons) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
   }
+  for (const button of buttons) {
+    button.addEventListener('click', () => showPanel(button));
+  }
+  showPanel(buttons[0]);
+  controls.hidden = false;
 }
-for (const button of buttons) {
-  button.addEventListener('click', () => showTrack(button));
-}
-showTrack(buttons[0]);
-controls.hidden = false;
 
 const copy = document.querySelector('#copy');
 copy.hidden = false;
